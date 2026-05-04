@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1Cell.Ai - Leadership Offsite</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+  :root {
+    --navy: #1a2e4a;
+    --gold: #d4a843;
+    --gold-light: #f5e6b8;
+    --teal: #2a9d8f;
+    --bg: #f8f6f1;
+    --card-bg: #ffffff;
+    --text: #2c3e50;
+    --text-light: #6b7b8d;
+    --like-color: #2a9d8f;
+    --improve-color: #e07a3a;
+    --aspire-color: #6c5ce7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  .sum-section { scroll-margin-top: 70px; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 50%, #e8eef5 100%);
+    color: var(--navy);
+    text-align: center;
+    padding: 60px 20px 30px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 70%, rgba(212,168,67,0.12) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(42,157,143,0.08) 0%, transparent 50%);
+    animation: float 20s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-2%, 2%); }
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+  .logo { height: 80px; margin-bottom: 30px; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .hero p {
+    font-size: 1.15rem;
+    opacity: 0.7;
+    font-weight: 400;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* TABS */
+  .tab-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    background: white;
+    border-bottom: 2px solid #e8e4dc;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .tab-btn {
+    padding: 18px 36px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+  .tab-btn:hover {
+    color: var(--navy);
+  }
+  .tab-btn.active {
+    color: var(--navy);
+  }
+  .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--teal));
+    border-radius: 3px 3px 0 0;
+  }
+  .tab-content {
+    display: none;
+  }
+  .tab-content.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* MISSION BANNER */
+  .mission-banner {
+    background: linear-gradient(135deg, var(--gold) 0%, #c9973a 100%);
+    color: var(--navy);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    padding: 35px 20px;
+    background: white;
+    border-bottom: 1px solid #e8e4dc;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-number {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+  }
+
+  /* SECTION HEADERS */
+  .section-header {
+    text-align: center;
+    padding: 50px 20px 10px;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .section-header p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+  }
+
+  /* CARDS GRID */
+  .cards-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 24px 50px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 28px 28px 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border: 1px solid rgba(0,0,0,0.04);
+    position: relative;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+  }
+  .card-number {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-light);
+    opacity: 0.5;
+    letter-spacing: 1px;
+  }
+
+  .card-section { margin-bottom: 18px; }
+  .card-section:last-child { margin-bottom: 0; }
+
+  .card-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+  }
+  .card-label .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .label-like { color: var(--like-color); }
+  .label-like .dot { background: var(--like-color); }
+  .label-improve { color: var(--improve-color); }
+  .label-improve .dot { background: var(--improve-color); }
+  .label-aspire { color: var(--aspire-color); }
+  .label-aspire .dot { background: var(--aspire-color); }
+
+  .card-text {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--text);
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #e0dcd4, transparent);
+    margin: 16px 0;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    padding: 0 20px 20px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--text-light);
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  /* ==============================
+     SUMMARY TAB STYLES
+     ============================== */
+  .summary-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+
+
+
+  /* TABLE OF CONTENTS */
+  .toc {
+    margin-bottom: 48px;
+  }
+  .toc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--navy);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 20px;
+    background: white;
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text);
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .toc-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    border-color: var(--gold);
+  }
+  .toc-num {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--gold);
+    background: #fdf8ee;
+    padding: 4px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .toc-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  .toc-sub {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  /* Section blocks */
+  .sum-section {
+    margin-bottom: 36px;
+  }
+  .sum-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--navy);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--gold);
+
+  }
+
+  .sum-card {
+    background: white;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .sum-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+  }
+  .sum-card h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .sum-card p, .sum-card li {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .sum-card ul {
+    margin: 8px 0 0 18px;
+  }
+  .sum-card li {
+    margin-bottom: 6px;
+  }
+  .sum-card li strong {
+    color: var(--navy);
+  }
+
+  /* Highlight quote */
+  .quote-block {
+    background: linear-gradient(135deg, #fdf8ee, #fef9f0);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px;
+    margin: 16px 0;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--navy);
+    line-height: 1.7;
+  }
+
+  /* Tier table */
+  .tier-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 16px 0;
+    font-size: 0.88rem;
+  }
+  .tier-table th {
+    background: var(--navy);
+    color: white;
+    padding: 14px 18px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .tier-table td {
+    padding: 13px 18px;
+    border-bottom: 1px solid #eee;
+  }
+  .tier-table tr:last-child td {
+    border-bottom: none;
+  }
+  .tier-table tr:nth-child(even) td {
+    background: #fafaf8;
+  }
+  .tier-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .badge-push { background: #d4edda; color: #155724; }
+  .badge-hold { background: #fff3cd; color: #856404; }
+  .badge-depri { background: #f8d7da; color: #721c24; }
+
+  /* Action items table */
+  .action-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 16px 0;
+    font-size: 0.84rem;
+  }
+  .action-table th {
+    background: var(--navy);
+    color: white;
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .action-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+  }
+  .action-table tr:last-child td {
+    border-bottom: none;
+  }
+  .action-table tr:nth-child(even) td {
+    background: #fafaf8;
+  }
+  .area-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: #e8eef5;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+
+  /* Closing message */
+  .closing-message {
+    background: linear-gradient(135deg, var(--navy), #1e3a5f);
+    color: white;
+    border-radius: 20px;
+    padding: 44px 40px;
+    text-align: center;
+    margin-top: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .closing-message::before {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(42,157,143,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .closing-message p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    opacity: 0.85;
+    position: relative;
+    max-width: 680px;
+    margin: 0 auto 16px;
+  }
+  .closing-message .big-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    position: relative;
+    line-height: 1.5;
+  }
+
+  /* Roadmap timeline */
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .roadmap-item {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    border-top: 3px solid var(--teal);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .roadmap-item.mid { border-top-color: var(--gold); }
+  .roadmap-item.far { border-top-color: var(--aspire-color); }
+  .roadmap-item h5 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-light);
+    margin-bottom: 8px;
+  }
+  .roadmap-item p {
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    font-size: 0.82rem;
+  }
+  footer strong { color: var(--gold); }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.9rem; }
+    .cards-container { grid-template-columns: 1fr; padding: 20px 16px 40px; }
+    .stats-bar { gap: 24px; }
+    .tab-btn { padding: 14px 18px; font-size: 0.78rem; }
+    .roadmap { grid-template-columns: 1fr; }
+    .summary-wrap { padding: 24px 16px 40px; }
+    .sum-card { padding: 20px; }
+    .action-table { font-size: 0.76rem; }
+    .action-table th, .action-table td { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-content">
+    <img class="logo" src="data:image/webp;base64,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" alt="1Cell.Ai Logo"
+         onerror="this.style.display='none'">
+    <h1>Leadership Offsite</h1>
+    <p>April 2026 &mdash; Summary of Discussions, Key Priorities & Team Voices</p>
+  </div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('summary')">Offsite Summary</button>
+  <button class="tab-btn" onclick="switchTab('voices')">Team Voices</button>
+</div>
+
+<!-- ============ SUMMARY TAB ============ -->
+<div id="tab-summary" class="tab-content active">
+<div class="summary-wrap">
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <h2 class="toc-title">Contents</h2>
+    <div class="toc-grid">
+      <a href="#strategic-imperative" class="toc-item">
+        <span class="toc-num">01</span>
+        <span class="toc-label">The Strategic Imperative</span>
+        <span class="toc-sub">Fixing the Perception Gap</span>
+      </a>
+      <a href="#science-rd" class="toc-item">
+        <span class="toc-num">02</span>
+        <span class="toc-label">Science &amp; R&amp;D</span>
+        <span class="toc-sub">The Innovation Engine</span>
+      </a>
+      <a href="#us-operations" class="toc-item">
+        <span class="toc-num">03</span>
+        <span class="toc-label">US Operations</span>
+        <span class="toc-sub">The Global Growth Engine</span>
+      </a>
+      <a href="#software-platform" class="toc-item">
+        <span class="toc-num">04</span>
+        <span class="toc-label">Software &amp; Platform Revenue</span>
+        <span class="toc-sub">iDiscover, Onco Empower, OncoPredikt</span>
+      </a>
+      <a href="#commercial-engine" class="toc-item">
+        <span class="toc-num">05</span>
+        <span class="toc-label">Commercial Engine</span>
+        <span class="toc-sub">Sales, Marketing &amp; Customer Experience</span>
+      </a>
+      <a href="#operations-infrastructure" class="toc-item">
+        <span class="toc-num">06</span>
+        <span class="toc-label">Operations &amp; Infrastructure</span>
+        <span class="toc-sub">Lab, Margins, iCore, Data &amp; AI</span>
+      </a>
+      <a href="#customer-products" class="toc-item">
+        <span class="toc-num">07</span>
+        <span class="toc-label">Customer-Facing Products</span>
+        <span class="toc-sub">DrG, OSakhi, Cancer Concierge</span>
+      </a>
+      <a href="#compliance" class="toc-item">
+        <span class="toc-num">08</span>
+        <span class="toc-label">Compliance</span>
+        <span class="toc-sub">Built In, Not Bolted On</span>
+      </a>
+      <a href="#tech-roadmap" class="toc-item">
+        <span class="toc-num">09</span>
+        <span class="toc-label">Technology Roadmap</span>
+        <span class="toc-sub">Now, 3 Months, 6 Months</span>
+      </a>
+      <a href="#action-items" class="toc-item" style="grid-column: 1 / -1;">
+        <span class="toc-num">10</span>
+        <span class="toc-label">Priority Action Items</span>
+        <span class="toc-sub">Owners &amp; Timelines</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- STRATEGIC IMPERATIVE -->
+  <div class="sum-section" id="strategic-imperative">
+    <div class="sum-section-title">
+      The Strategic Imperative: Fixing the Perception Gap
+    </div>
+    <div class="sum-card">
+      <p>This is the single most important issue the company faces. Oncologists currently slot 1Cell in the "value" tier alongside Strand, Datar, and UniPath &mdash; not alongside Foundation Medicine or Guardant Health. We are perceived as a competent Indian company, not a global precision oncology leader.</p>
+      <p style="margin-top:12px;">Fixing this requires simultaneous action: premium report quality, disciplined pricing, published clinical evidence, KOL endorsement, and a consistent brand narrative.</p>
+      <div class="quote-block">
+        &ldquo;We are not a testing company. We are a decision-enabling platform. Oncology is moving from test ordering to decision orchestration. 1Cell&rsquo;s opportunity is to lead that shift.&rdquo;
+      </div>
+    </div>
+  </div>
+
+  <!-- SCIENCE & R&D -->
+  <div class="sum-section" id="science-rd">
+    <div class="sum-section-title">
+      Science &amp; R&amp;D: The Innovation Engine
+    </div>
+    <div class="sum-card">
+      <h4>True Single-Cell Multi-Omics</h4>
+      <p>DNA + RNA + protein from the same CTC. <strong>No one in the world has done this.</strong> MVP (limited proteins from a single cell) targeted by end of June 2026. Two prior partnerships failed over 9 months, but the team now understands the underlying science well enough to proceed independently.</p>
+    </div>
+    <div class="sum-card">
+      <h4>Liquid Pentagon</h4>
+      <p>Five layers from blood: ctDNA, circulating RNA, methylation, CTC surface proteins, and circulating proteins. Current ctDNA-only actionability sits at 20&ndash;30%; each additional layer adds ~10%. Full Pentagon could push actionability to 70&ndash;80%. Timeline: 2&ndash;3 years for full deployment.</p>
+    </div>
+    <div class="sum-card">
+      <h4>ADC Biomarker Platform</h4>
+      <p>Potentially the single largest commercial opportunity. Over 200 pharma companies are running 1,200+ ADC clinical trials globally, with treatments costing $200K&ndash;$700K per patient. No competing technology exists for blood-based, protein-level ADC target assessment at single-cell resolution.</p>
+      <ul>
+        <li>Active work includes MD Anderson "ADC Match" study and Gilead engagement</li>
+        <li>Revenue potential scales from POC ($100K) to full trials ($1&ndash;3M each) to companion diagnostics (tens of millions per product)</li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h4>MRD Algorithm (Mirage) &amp; OncoIncytes Validation</h4>
+      <p>Mirage accepted for presentation at AACR (April 20, 2026), targeting the 30%+ of patients who recur after curative treatment. OncoIncytes pilot NSCLC study (n=12) demonstrated detection of EGFR TKI resistance variants at baseline from single CTCs with strong statistical significance (p = 0.0005, HR = 4.3).</p>
+    </div>
+    <div class="sum-card">
+      <h4>New Product Pipeline</h4>
+      <p>Upcoming launches include OncoIndex 360, prostate cancer ProteoGenomic Score (licensed from Mayo Clinic), breast cancer recurrence monitoring, Multiple Myeloma NGS Panel (licensed from Oxford), and OncoAlibrex fragmentomics. Target: quarterly launches, each with 2&ndash;4 crores/month revenue potential and no direct competition.</p>
+    </div>
+  </div>
+
+  <!-- US OPERATIONS -->
+  <div class="sum-section" id="us-operations">
+    <div class="sum-section-title">
+      US Operations: The Global Growth Engine
+    </div>
+    <div class="sum-card">
+      <h4>Three-Hub Model</h4>
+      <p>Foster City (US HQ + BD), Augusta (CLIA-CAP certified lab for independent validation), and India (execution engine for R&amp;D, data generation, speed and scale). Each hub plays a non-duplicative role. Led by Ajay Pandita.</p>
+    </div>
+    <div class="sum-card">
+      <h4>Active Clinical Collaborations</h4>
+      <p>Seven active studies across major US institutions: Medical College of Wisconsin (n=40, pancreatic cancer, presenting at ASCO), MD Anderson (ADC Match study), Stanford/VA (n=12, prostate PSMA), MSKCC (n=100, upper GI), DFCI/Harvard (n=30), Swedish/Allen Institute (n=50, brain tumors), and Ohio State University (n=100).</p>
+    </div>
+    <div class="sum-card">
+      <h4>Revenue Model</h4>
+      <p>Target: ~$1M (10 crores) in CY2026 from POC trials. Path: POC ($100K) to full trial ($1&ndash;3M) to companion diagnostic (tens of millions). India is the scientific innovation engine: 1,000 NSCLC samples in 9 months (India) vs. 4 years projected (US).</p>
+    </div>
+  </div>
+
+  <!-- SOFTWARE & PLATFORM -->
+  <div class="sum-section" id="software-platform">
+    <div class="sum-section-title">
+      Software &amp; Platform Revenue
+    </div>
+    <div class="sum-card">
+      <h4>iDiscover: The Pharma Software Play</h4>
+      <p>A commercial platform sold to pharma companies for clinical trials management and multi-omics data visualization. AppVio has deployed iDiscover across 800+ clinical trials (200 imaging-based), producing ~$500K/year in recurring software revenue today.</p>
+      <ul>
+        <li><strong>Growth thesis:</strong> Target 10% of the 1,200+ ADC clinical trials globally onto the iDiscover platform within 2&ndash;3 years</li>
+        <li><strong>Strategic positioning:</strong> The enabling layer that ties together 1Cell's diagnostic data, pharma trial workflows, and clinical decision-making</li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h4>Onco Empower: Lab Empowerment as a Business Model</h4>
+      <p>Not just "kits for partner labs" &mdash; it's a distinct business model: proprietary kits designed and validated by 1Cell, paired with the iCode analysis platform, shipped to hospitals that want to run precision oncology in-house. Data stays with 1Cell's platform.</p>
+      <ul>
+        <li><strong>Market demand:</strong> ~24 hospitals in India actively trying to build in-house precision oncology but bottlenecked on data analysis</li>
+        <li><strong>Revenue potential:</strong> Could exceed domestic testing revenue within 2&ndash;3 years. Scales without requiring 1Cell to process every sample</li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h4>OncoPredikt: AI-Powered Digital Pathology</h4>
+      <p>Uses AI to generate diagnostic reports from pathology images, bringing precision oncology to centers that cannot afford full molecular testing. Positioned as "frugal innovation" &mdash; a key piece of the affordability and access narrative.</p>
+    </div>
+  </div>
+
+  <!-- COMMERCIAL ENGINE -->
+  <div class="sum-section" id="commercial-engine">
+    <div class="sum-section-title">
+      Commercial Engine: Sales, Marketing &amp; CX
+    </div>
+    <div class="sum-card">
+      <h4>The Doctor Retention Crisis</h4>
+      <p>The data is sobering. Top 15 doctors' revenue dropped 54% (82.4L to 37.7L, Oct '25 to Mar '26). 12 of 15 top doctors declined; the top 3 dropped ~90% each. Month-on-month doctor retention is only ~55%, and 47% of retained doctors declined in revenue. Root causes: operational friction, unpredictable TAT, pricing chaos, lost relationships.</p>
+    </div>
+    <div class="sum-card">
+      <h4>Sales Restructuring</h4>
+      <ul>
+        <li>Organization rebuilt into 3 zones (North/East, West, South) with dedicated ZMs and 20 ASMs across 9 territories, hiring to ~25 total</li>
+        <li>Revenue target: 6 crores/month by December. DOS changes, B2C/B2B pricing finalized</li>
+        <li>Individual plans for top 40 oncologists with quarterly targets, named owners, and competitor mapping</li>
+        <li>New incentive structure: monthly targets of Rs 12&ndash;14L per ASM with accelerating commission slabs (1&ndash;4%) and direct per-test commissions. No cap</li>
+        <li>International expansion: SEA partners + Turkey revival</li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h4>Product Margin Tiers</h4>
+      <table class="tier-table">
+        <thead><tr><th>Tier</th><th>Products</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Tier 1 (50%+)</strong></td><td>OncoIndx LBx (69%), Prime Plus (65%), TBx (64%), OncoHRD TBx (50%)</td><td><span class="tier-badge badge-push">PUSH</span></td></tr>
+          <tr><td><strong>Tier 2 (35&ndash;49%)</strong></td><td>OncoHRD LBx, OncoMonitor TRM, OncoRisk, OncoTarget TBx</td><td><span class="tier-badge badge-hold">HOLD</span></td></tr>
+          <tr><td><strong>Tier 3 (&lt;35%)</strong></td><td>OncoTarget LBx/TBx+RNA, OncoMonitor MRD, OncoPGx</td><td><span class="tier-badge badge-depri">DEPRIORITIZE</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sum-card">
+      <h4>Marketing: From Sales-Led to Market-Led</h4>
+      <ul>
+        <li>Niche domination strategy: start with Gyn Oncology (Endometrial Cancer), go deep with evidence + KOLs, become the default within 12&ndash;18 months, then repeat</li>
+        <li>Digital demand engine: target 50/50 split between sales-led and marketing-generated pipeline (currently 80/20)</li>
+        <li>Tiered KOL engagement: Tier 1 (5&ndash;8 national thought leaders), Tier 2 (20&ndash;30 high-volume clinicians), Tier 3 (50&ndash;100 emerging voices)</li>
+        <li>PM function built from scratch: single-threaded owner per product, mandatory PM sign-off on launch readiness</li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h4>Customer Experience Overhaul</h4>
+      <ul>
+        <li>Centralized CX function: single owner (Cancer Concierge / RM) per order, zero-drop policy</li>
+        <li>31-point quality rating system now live; every order rated 1&ndash;5 stars. TAT-based: 5-star (&lt;7 days) down to 1-star (&gt;15 days)</li>
+        <li>WhatsApp Bot as CX engine by Q3: notifications, delay assurance, callback requests, feedback capture</li>
+        <li>Test-ordering guidance via Dr. G / OSakhi to reduce wrong-test orders</li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h4>Reports: &ldquo;Best in the World&rdquo;</h4>
+      <p>Our reports are how we face the world. They must be the single best reason anyone engages with 1Cell.</p>
+      <ul>
+        <li>AI-enabled explanations for every finding. Interactive, platform-based delivery (not static PDFs) with drill-down on mutations</li>
+        <li>Three report personas: Senior Doctor (concise, actionability upfront), Junior Doctor (detailed, mechanism-level), Patient/Family (simplified, non-technical)</li>
+        <li>Dr. G as the front-end layer for doctors. AI co-pilot for structured drafting and QC</li>
+        <li>Execution: Phase 1 (visual redesign), Phase 2 (platform-native delivery), Phase 3 (AI creation/QC)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- OPERATIONS & INFRASTRUCTURE -->
+  <div class="sum-section" id="operations-infrastructure">
+    <div class="sum-section-title">
+      Operations &amp; Infrastructure
+    </div>
+    <div class="sum-card">
+      <h4>Laboratory Operations</h4>
+      <ul>
+        <li>Accessioning errors to 0% via maker-checker process. Current: 5%, target &lt;1% by Q4</li>
+        <li>Liquid biopsy TAT target: &lt;7 days. TAT tracked by product type and by step (hours, not days)</li>
+        <li>Sequencer migration from Illumina to GeneMind/MGI (20% usage today to 90%), achieving 35&ndash;40% cost reduction per GB</li>
+        <li>Firefly automation for library prep: miniaturization to 50%, cutting library costs by 50%</li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h4>Gross Margins: Path to 60%</h4>
+      <ul>
+        <li>Sequencing cost optimization: 35&ndash;40% per-GB reduction via MGI/GeneMind shift</li>
+        <li>Supplier negotiations (completed): Qiagen to HiMedia (54% savings), Agilent to Twist (39%), Takara bulk (33%), PaxGene (31%), ThermoFisher to Accumax (24%). Net: 5&ndash;7% COGS reduction</li>
+        <li>Product mix discipline: push Tier 1 products, hold price discipline, incentives tied to OncoIndx + OncoMonitor bundle</li>
+        <li>Zoho Inventory going live by May/June. No tracking exists today</li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h4>Technology: iCore Operating System</h4>
+      <p>Operations currently run on disconnected tools and manual handoffs. Six specific bottlenecks: data scattered across systems, manual handoffs that destroy TAT, no single source of truth, no mechanism ensuring zero-drop communication, compliance via checklists not system-enforced controls, and AI cannot work without clean data.</p>
+      <p style="margin-top:10px;">iCore replaces this patchwork with a single integrated platform:</p>
+      <ul>
+        <li><strong>iLIMS:</strong> Lab operations, sample chain-of-custody, genomic data management, and automated report generation</li>
+        <li><strong>iTracker:</strong> End-to-end logistics tracking with stage-level TAT measurement</li>
+        <li><strong>iCare:</strong> All communications, counselling records, and complaints linked directly to order records</li>
+        <li><strong>Zoho CRM + Books:</strong> Customer relationships, order management, and billing in a single commercial system</li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h4>Data Strategy</h4>
+      <ul>
+        <li><strong>100% clean data going forward.</strong> Past data cleanup is secondary; the priority is stopping garbage from entering</li>
+        <li><strong>Data Lakehouse on Amazon Athena.</strong> A unified pipeline for clinical, imaging, and genomic data &mdash; the prerequisite for every AI initiative</li>
+        <li><strong>Scale from 25,000 to 1 million patient records.</strong> OSakhi (patient app) is the primary data funnel. Clinical outcomes data powers pharma partnerships, AI training, and published evidence</li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h4>Three AI Agents (Target: August 2026)</h4>
+      <ul>
+        <li><strong>Report Quality Agent:</strong> Triggered post-report generation. Checks formatting, clinical consistency, and completeness. Passes, flags, or rejects with reasons</li>
+        <li><strong>Input Data Quality Agent:</strong> Triggered at data ingestion. Validates against ALCOA+ standards (attributable, legible, contemporaneous, original, accurate)</li>
+        <li><strong>Test Ordered Audit Agent:</strong> Reviews tests ordered vs. clinical context. Flags redundant, missing, or inappropriate tests for physician review before execution</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CUSTOMER-FACING PRODUCTS -->
+  <div class="sum-section" id="customer-products">
+    <div class="sum-section-title">
+      Customer-Facing Products
+    </div>
+    <div class="sum-card">
+      <ul>
+        <li><strong>DrG (Doctor App):</strong> Genomics report drill-down, clinical AI avatar for mutation explanations and test-ordering guidance, real-time order updates</li>
+        <li><strong>OSakhi (Patient App):</strong> "My Genomics Report" in simplified language, patient AI avatar, vitals/symptoms/medication tracking, and the primary data collection funnel</li>
+        <li><strong>Cancer Concierge Platform:</strong> Human-in-the-loop care team with real-time monitoring and escalation workflows</li>
+        <li><strong>Zero-Drop Policy:</strong> No communication gap permitted at any stage. Every touchpoint tracked. Missed step triggers auto-escalation</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- COMPLIANCE -->
+  <div class="sum-section" id="compliance">
+    <div class="sum-section-title">
+      Compliance: Built In, Not Bolted On
+    </div>
+    <div class="sum-card">
+      <p>All compliance enforced by system design, not manual checklists.</p>
+      <ul>
+        <li><strong>HIPAA:</strong> Role-based access, encryption at rest and in transit, immutable audit logs</li>
+        <li><strong>21 CFR Part 11:</strong> Electronic signatures, version control, immutable audit trail. Validation documentation (GxP) to be completed with Ajit's support</li>
+        <li><strong>DPDP:</strong> Consent workflows and data residency controls</li>
+        <li><strong>ALCOA+:</strong> Auto-timestamps, source records in Lakehouse, AI-driven validation checks</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TECHNOLOGY ROADMAP -->
+  <div class="sum-section" id="tech-roadmap">
+    <div class="sum-section-title">
+      Technology Roadmap
+    </div>
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <h5>Live Now</h5>
+        <p>iCore platform (India + USA), Zoho CRM + Books, DrG, OSakhi, iLIMS sample tracking</p>
+      </div>
+      <div class="roadmap-item mid">
+        <h5>Next 3 Months</h5>
+        <p>Cancer Concierge Platform, compliance stack, API gateway (India to USA bi-directional), 3 AI agents</p>
+      </div>
+      <div class="roadmap-item far">
+        <h5>Next 6 Months</h5>
+        <p>Data Lakehouse fully operational, advanced analytics, Zero-Drop engine, predictive oncology models, EHR interoperability</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIORITY ACTION ITEMS -->
+  <div class="sum-section" id="action-items">
+    <div class="sum-section-title">
+      Priority Action Items
+    </div>
+    <table class="action-table">
+      <thead><tr><th>Area</th><th>Action</th><th>Owner</th><th>Timeline</th></tr></thead>
+      <tbody>
+        <tr><td><span class="area-tag">Science &amp; R&amp;D</span></td><td>Single-cell multi-omics MVP</td><td>R&amp;D (Atul/AJ)</td><td>Jun 2026</td></tr>
+        <tr><td></td><td>ADC platform: Gilead POC + MD Anderson expansion</td><td>AJ + BD</td><td>Q2&ndash;Q3</td></tr>
+        <tr><td></td><td>Mirage MRD: AACR + clinical validation</td><td>R&amp;D + Dr. Garg</td><td>Apr 2026+</td></tr>
+        <tr><td><span class="area-tag">US Ops</span></td><td>Embed OncoIncytes in 5+ pharma pipelines</td><td>AJ + BD</td><td>Dec 2026</td></tr>
+        <tr><td></td><td>Stanford PSMA expansion; MCW ASCO submission</td><td>AJ + India Lab</td><td>Q2&ndash;Q3</td></tr>
+        <tr><td><span class="area-tag">Platforms</span></td><td>iDiscover: 10% of ADC trials onto platform (2&ndash;3yr target)</td><td>AJ + Tech</td><td>Ongoing</td></tr>
+        <tr><td></td><td>Onco Empower: kit + iCode rollout to partner hospitals</td><td>R&amp;D + BD</td><td>Q3&ndash;Q4</td></tr>
+        <tr><td></td><td>OncoPredikt: AI digital pathology commercial launch</td><td>Product + Tech</td><td>H2 2026</td></tr>
+        <tr><td><span class="area-tag">Product</span></td><td>Interactive AI-enabled reports + 3-persona summaries</td><td>Tech + Product</td><td>Q2&ndash;Q3</td></tr>
+        <tr><td></td><td>AI Report QC Agent live; PM function established</td><td>Tech + Product</td><td>Aug 2026</td></tr>
+        <tr><td><span class="area-tag">Sales</span></td><td>Top 40 doctor re-engagement + hire to ~25 ASMs</td><td>Sales + HR</td><td>Immediate&ndash;Q3</td></tr>
+        <tr><td></td><td>CRM overhaul + credit policy formalized</td><td>Sales Ops + Fin</td><td>Q2</td></tr>
+        <tr><td><span class="area-tag">Marketing</span></td><td>Website + SEO; niche domination (Gyn Onc)</td><td>Marketing + PM</td><td>Imm&ndash;H2</td></tr>
+        <tr><td></td><td>Digital demand engine + tiered KOL program</td><td>Marketing</td><td>Q2&ndash;Q3</td></tr>
+        <tr><td><span class="area-tag">CX</span></td><td>Centralized CX function; WhatsApp Bot engine</td><td>CX + Tech</td><td>Q2&ndash;Q3</td></tr>
+        <tr><td><span class="area-tag">Lab Ops</span></td><td>Accessioning errors to 0%; LBx TAT &lt; 7 days</td><td>Lab Ops</td><td>Imm&ndash;Q3</td></tr>
+        <tr><td></td><td>Sequencer migration to 90% MGI/GeneMind</td><td>Lab Ops</td><td>Q3</td></tr>
+        <tr><td><span class="area-tag">Margins</span></td><td>60% gross margin; Zoho Inventory live</td><td>Finance + Lab</td><td>Dec 2026</td></tr>
+        <tr><td><span class="area-tag">Technology</span></td><td>iCore: all modules API-integrated (iLIMS, Zoho, iCare, iTracker)</td><td>Tech</td><td>Q3</td></tr>
+        <tr><td></td><td>3 AI agents live (Report QC, Input Validation, Test Audit)</td><td>Tech</td><td>Aug 2026</td></tr>
+        <tr><td></td><td>Data Lakehouse on Athena: single source of truth</td><td>Tech</td><td>Q2&ndash;Q3</td></tr>
+        <tr><td></td><td>Cancer Concierge Platform + Zero-Drop engine</td><td>Tech + CX</td><td>Q3</td></tr>
+        <tr><td></td><td>100% clean data: every function owns its data quality</td><td>All Functions</td><td>Ongoing</td></tr>
+        <tr><td></td><td>Compliance stack: 21 CFR Part 11, HIPAA, DPDP system-enforced</td><td>Tech + Ajit</td><td>Q2&ndash;Q3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CLOSING MESSAGE -->
+  <div class="closing-message">
+    <p>We have the science. We have the platform. We have the people. What we do not have is operational finish.</p>
+    <p>The offsite metaphor: we are serving 80% cakes. Every function, every product, every process must go from 80% to 100%. An oncologist who considers himself a god will not tolerate a product that fails 20% of the time.</p>
+    <div class="big-quote">
+      Founder-led energy got us here. Enterprise-led systems get us there.<br>
+      The next 6 months are about converting chaos into order.<br>
+      Order is the prerequisite for scale.
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ============ TEAM VOICES TAB ============ -->
+<div id="tab-voices" class="tab-content">
+
+
+<div class="mission-banner">
+  To impact 1 million cancer patient lives through 1,000 oncologist engagements &mdash; making precision oncology accessible, actionable & affordable.
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-number">22</div><div class="stat-label">Team Voices</div></div>
+  <div class="stat"><div class="stat-number">1M</div><div class="stat-label">Patient Lives (Goal)</div></div>
+  <div class="stat"><div class="stat-number">1</div><div class="stat-label">Shared Mission</div></div>
+</div>
+
+<div class="section-header">
+  <h2>What Our Team Wrote</h2>
+  <p>Each team member shared what they love, what they'd improve, and what they aspire to</p>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--like-color)"></div> What I like</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--improve-color)"></div> What to improve</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--aspire-color)"></div> Personal aspiration</div>
+</div>
+
+<div class="cards-container">
+
+  <!-- Note 1 -->
+  <div class="card">
+    <span class="card-number">#01</span>
+    <div class="card-section">
+      <div class="card-label label-like"><span class="dot"></span>Like</div>
+      <div class="card-text">I love people behind this company &mdash; founders who genuinely care about what they are building, workers who put their heart & soul in what they do. A "why" and a team that brings their heart to work every single day. The kind of energy, desire, happiness, excitement and smiles coming to work feels truly meaningful everyday.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-improve"><span class="dot"></span>Improve</div>
+      <div class="card-text">Every single person feels seen, empathy and set up to grow. My dream will be to build 1Cell where people don't just perform but thrive.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-aspire"><span class="dot"></span>Aspiration</div>
+      <div class="card-text">Build a place where people look back & say "THAT WAS THE BEST chapter of my career."</div>
+    </div>
+  </div>
+
+  <!-- Note 2 -->
+  <div class="card">
+    <span class="card-number">#02</span>
+    <div class="card-section">
+      <div class="card-label label-like"><span class="dot"></span>Like</div>
+      <div class="card-text">Icon, vision and mission, to positively change people's lives. We are not doing only business but something for humanity.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-improve"><span class="dot"></span>Improve</div>
+      <div class="card-text">There are communication gaps between teams especially during daily meetings. Additionally more training about oncology and industry terms.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-aspire"><span class="dot"></span>Aspiration</div>
+      <div class="card-text">I aspire for our team to treat every sample not as patient's data, but come with the care, attention and love as if it belonged to one of our family members. This mindset will help us deliver our best for every case.</div>
+    </div>
+  </div>
+
+  <!-- Note 3 -->
+  <div class="card">
+    <span class="card-number">#03</span>
+    <div class="card-section">
+      <div class="card-label label-like"><span class="dot"></span>Like</div>
+      <div class="card-text">Conquer cancer. Cure it, treat it, prevent it &mdash; like other diseases have been. Dedicated to moving the needle.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-improve"><span class="dot"></span>Improve</div>
+      <div class="card-text">Move to clinically validated offerings &mdash; want everyone to feel proud of it.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-aspire"><span class="dot"></span>Aspiration</div>
+      <div class="card-text">Excellence in giving the best possible support to make life decisions. Assure doctors that a report they see from us is a great, trustworthy product.</div>
+    </div>
+  </div>
+
+  <!-- Note 4 -->
+  <div class="card">
+    <span class="card-number">#04</span>
+    <div class="card-section">
+      <div class="card-label label-like"><span class="dot"></span>Like</div>
+      <div class="card-text">Its a place to grow, learning in many areas, to improve skill. Glad to build applications which help to resolve problems for the entire organization.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-improve"><span class="dot"></span>Improve</div>
+      <div class="card-text">1. Requirements prioritization. 2. Communication. 3. Interaction with different departments.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-aspire"><span class="dot"></span>Aspiration</div>
+      <div class="card-text">To find bugs and deliver quality products, learn new things to improve ourselves and save patient life.</div>
+    </div>
+  </div>
+
+  <!-- Note 5 -->
+  <div class="card">
+    <span class="card-number">#05</span>
+    <div class="card-section">
+      <div class="card-label label-like"><span class="dot"></span>Like</div>
+      <div class="card-text">Innovative technology to democratize precision oncology &mdash; make cancer a manageable disease.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-improve"><span class="dot"></span>Improve</div>
+      <div class="card-text">Communication regarding value proposition of 1Cell offerings. How our solution is better than competition.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-aspire"><span class="dot"></span>Aspiration</div>
+      <div class="card-text">1Cell product & solution to make a positive impact in the life of 1 million cancer patients.</div>
+    </div>
+  </div>
+
+  <!-- Note 6 -->
+  <div class="card">
+    <span class="card-number">#06</span>
+    <div class="card-section">
+      <div class="card-label label-like"><span class="dot"></span>Like</div>
+      <div class="card-text">The mission & vision & the care about the patient. The attitude of the team & tech to make this happen.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-improve"><span class="dot"></span>Improve</div>
+      <div class="card-text">Anyone across all teams must follow process. They need to always remember that whatever they do could be affecting patients and their families. Keep patient first in whatever you do.</div>
+    </div>
+  </div>
+
+  <!-- Note 7 -->
+  <div class="card">
+    <span class="card-number">#07</span>
+    <div class="card-section">
+      <div class="card-label label-like"><span class="dot"></span>Like</div>
+      <div class="card-text">The scale of the company in terms of the quality of the outcomes & very importantly the analytics, insights, and making of the experience.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-improve"><span class="dot"></span>Improve</div>
+      <div class="card-text">Good inter-functional communication. Trust each other.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-aspire"><span class="dot"></span>Aspiration</div>
+      <div class="card-text">Grow personally and professionally to make AI/tech reach all the stages of cancer.</div>
+    </div>
+  </div>
+
+  <!-- Note 8 -->
+  <div class="card">
+    <span class="card-number">#08</span>
+    <div class="card-section">
+      <div class="card-label label-like"><span class="dot"></span>Like</div>
+      <div class="card-text">Scientific-minded culture, innovation-driven mindset.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-improve"><span class="dot"></span>Improve</div>
+      <div class="card-text">Cultural aspects &mdash; bias for action at the same level. Be outcome-focused and not task-execution focused. Pack for the next level. Take it to a new level yourself.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-aspire"><span class="dot"></span>Aspiration</div>
+      <div class="card-text">To build a world-class marketing function.</div>
+    </div>
+  </div>
+
+  <!-- Note 9 -->
+  <div class="card">
+    <span class="card-number">#09</span>
+    <div class="card-section">
+      <div class="card-label label-like"><span class="dot"></span>Like</div>
+      <div class="card-text">I like the goal of the company & the enthusiasm of the team. Trying to reach the goal.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-improve"><span class="dot"></span>Improve</div>
+      <div class="card-text">Communication of product & plans to implement, does not need to be from the start, but ASAP. Automate reporting using AI &mdash; fill whatever extent possible.</div>
+    </div>
+  </div>
+
+  <!-- Note 10 -->
+  <div class="card">
+    <span class="card-number">#10</span>
+    <div class="card-section">
+      <div class="card-label label-like"><span class="dot"></span>Like</div>
+      <div class="card-text">Innovation, great people, leadership. Cancer free &mdash; tests help cancer patients. Minimize the pain of cancer patients.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-improve"><span class="dot"></span>Improve</div>
+      <div class="card-text">Team work. Work together and achieve the goals.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-aspire"><span class="dot"></span>Aspiration</div>
+      <div class="card-text">1Cell growth story &mdash; would like to see a successful company.</div>
+    </div>
+  </div>
+
+  <!-- Note 11 -->
+  <div class="card">
+    <span class="card-number">#11</span>
+    <div class="card-section">
+      <div class="card-label label-like"><span class="dot"></span>Like</div>
+      <div class="card-text">The noble vision.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-improve"><span class="dot"></span>Improve</div>
+      <div class="card-text">Setting up a self-sufficient ecosystem that is empowered & well-structured to quickly launch MVPs to market.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-aspire"><span class="dot"></span>Aspiration</div>
+      <div class="card-text">Go one and beyond what you think is my role. Give me an opportunity to surprise you. GROW!</div>
+    </div>
+  </div>
+
+  <!-- Note 12 -->
+  <div class="card">
+    <span class="card-number">#12</span>
+    <div class="card-section">
+      <div class="card-label label-like"><span class="dot"></span>Like</div>
+      <div class="card-text">I like the potential for breakthrough, cutting-edge science.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-improve"><span class="dot"></span>Improve</div>
+      <div class="card-text">I want to improve the team spirit and collaborative vibe in the organization.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-aspire"><span class="dot"></span>Aspiration</div>
+      <div class="card-text">To leverage my scientific know-how to help grow the company's portfolio.</div>
+    </div>
+  </div>
+
+  <!-- Note 13 -->
+  <div class="card">
+    <span class="card-number">#13</span>
+    <div class="card-section">
+      <div class="card-label label-like"><span class="dot"></span>Like</div>
+      <div class="card-text">Technology that impacts patient life.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-improve"><span class="dot"></span>Improve</div>
+      <div class="card-text">Improve & polishment of existing products like iOna.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-aspire"><span class="dot"></span>Aspiration</div>
+      <div class="card-text">Contributing as a member in the one Precision Oncology company. Impacting a million patient lives.</div>
+    </div>
+  </div>
+
+  <!-- Note 14 -->
+  <div class="card">
+    <span class="card-number">#14</span>
+    <div class="card-section">
+      <div class="card-label label-like"><span class="dot"></span>Like</div>
+      <div class="card-text">Innovative science.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-improve"><span class="dot"></span>Improve</div>
+      <div class="card-text">Structured & coordinated operations.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-aspire"><span class="dot"></span>Aspiration</div>
+      <div class="card-text">To be involved in research. Serve million+ cancer patients, make molecular oncology accessible and actionable.</div>
+    </div>
+  </div>
+
+  <!-- Note 15 -->
+  <div class="card">
+    <span class="card-number">#15</span>
+    <div class="card-section">
+      <div class="card-label label-like"><span class="dot"></span>Like</div>
+      <div class="card-text">Scientific approach.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-improve"><span class="dot"></span>Improve</div>
+      <div class="card-text">Regulatory & quality considerations at product development level.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-aspire"><span class="dot"></span>Aspiration</div>
+      <div class="card-text">To be part of ground-breaking innovation in making cancer a manageable disease.</div>
+    </div>
+  </div>
+
+  <!-- Note 16 -->
+  <div class="card">
+    <span class="card-number">#16</span>
+    <div class="card-section">
+      <div class="card-label label-like"><span class="dot"></span>Like</div>
+      <div class="card-text">Save cancer patients with the right treatment through Precision Oncology.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-aspire"><span class="dot"></span>Aspiration</div>
+      <div class="card-text">To impact 1 million oncologists by 2030. To be the market leader in Precision Oncology.</div>
+    </div>
+  </div>
+
+  <!-- Note 17 -->
+  <div class="card">
+    <span class="card-number">#17</span>
+    <div class="card-section">
+      <div class="card-label label-like"><span class="dot"></span>Like</div>
+      <div class="card-text">Science. Democratizing Precision Oncology by accelerating & innovating & integrating science, laboratory, analysis & AI.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-improve"><span class="dot"></span>Improve</div>
+      <div class="card-text">Openness.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-aspire"><span class="dot"></span>Aspiration</div>
+      <div class="card-text">#17 Precision Oncology Company.</div>
+    </div>
+  </div>
+
+  <!-- Note 18 -->
+  <div class="card">
+    <span class="card-number">#18</span>
+    <div class="card-section">
+      <div class="card-label label-aspire"><span class="dot"></span>Aspiration</div>
+      <div class="card-text">To touch a million cancer patient lives, via a thousand oncologists. To democratize Precision Oncology &mdash; making it accessible, actionable & affordable.</div>
+    </div>
+  </div>
+
+  <!-- Note 19 -->
+  <div class="card">
+    <span class="card-number">#19</span>
+    <div class="card-section">
+      <div class="card-label label-like"><span class="dot"></span>Like</div>
+      <div class="card-text">The innovation and mission of the company.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-improve"><span class="dot"></span>Improve</div>
+      <div class="card-text">Improve communication & predictability.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-aspire"><span class="dot"></span>Aspiration</div>
+      <div class="card-text">Growth of the company & personal growth.</div>
+    </div>
+  </div>
+
+  <!-- Note 20 -->
+  <div class="card">
+    <span class="card-number">#20</span>
+    <div class="card-section">
+      <div class="card-label label-like"><span class="dot"></span>Like</div>
+      <div class="card-text">Supportive team members.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-improve"><span class="dot"></span>Improve</div>
+      <div class="card-text">Nothing.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-aspire"><span class="dot"></span>Aspiration</div>
+      <div class="card-text">To drive operational excellence & continuous improvement across all functions.</div>
+    </div>
+  </div>
+
+  <!-- Note 21 -->
+  <div class="card">
+    <span class="card-number">#21</span>
+    <div class="card-section">
+      <div class="card-label label-like"><span class="dot"></span>Like</div>
+      <div class="card-text">Great vision.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-improve"><span class="dot"></span>Improve</div>
+      <div class="card-text">Coordination / collaboration.</div>
+    </div>
+    <div class="divider"></div>
+    <div class="card-section">
+      <div class="card-label label-aspire"><span class="dot"></span>Aspiration</div>
+      <div class="card-text">To make a difference in patients with cancer.</div>
+    </div>
+  </div>
+
+  <!-- Note 22 -->
+  <div class="card">
+    <span class="card-number">#22</span>
+    <div class="card-section">
+      <div class="card-label label-aspire"><span class="dot"></span>Aspiration</div>
+      <div class="card-text">Impacting the lives of all cancer patients for the better.</div>
+    </div>
+  </div>
+
+</div>
+
+
+</div>
+
+<footer>
+  <strong>1Cell.Ai</strong> &mdash; Ai-Powered Precision Oncology<br>
+  <span style="opacity:0.6; font-size: 0.75rem;">Leadership Offsite &middot; April 2026 &middot; Confidential</span>
+</footer>
+
+<script>
+function switchTab(tab) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
